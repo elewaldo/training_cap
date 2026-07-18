@@ -12,6 +12,14 @@ export default class CatalogService extends cds.ApplicationService {
 
         });
 
+        this.after("READ", "Books", books => {
+            const result = Array.isArray(books) ? books : [books];
+
+            for (const book of result) {
+                book.available = book.stock > 0;
+            }
+        });        
+
         await super.init();
     }
 
